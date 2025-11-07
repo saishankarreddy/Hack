@@ -1,0 +1,52 @@
+# Cloud Security Configuration Audit Agent
+# Python dependencies
+
+# ============================================
+# REQUIRED DEPENDENCIES (Core Functionality)
+# ============================================
+
+# Web framework for UI
+flask>=3.0.0
+
+# Configuration file parsing
+pyyaml>=6.0.1
+
+# PDF report generation
+reportlab>=4.0.0
+
+# ============================================
+# OPTIONAL DEPENDENCIES (Enhanced Features)
+# ============================================
+
+# Enhanced YAML parsing (optional but recommended)
+ruamel.yaml>=0.18.0
+
+# Colored terminal output (optional)
+colorama>=0.4.6
+
+# ============================================
+# AI AGENT DEPENDENCIES (Optional - Uncomment to enable)
+# ============================================
+
+# OpenAI API for AI-powered analysis
+# Uncomment the line below to enable OpenAI AI features:
+openai>=1.0.0
+
+# Anthropic Claude API for AI-powered analysis
+# Uncomment the line below to enable Anthropic AI features:
+# anthropic>=0.18.0
+
+# ============================================
+# INSTALLATION INSTRUCTIONS
+# ============================================
+# 
+# Basic installation (without AI):
+#   pip install flask pyyaml reportlab
+#
+# Full installation (with AI support):
+#   pip install -r requirements.txt
+#
+# Or install individually:
+#   pip install flask pyyaml reportlab openai
+#
+# ============================================

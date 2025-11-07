@@ -1,0 +1,82 @@
+iam:
+  password_policy:
+    minimum_password_length: 12
+    require_uppercase_characters: true
+    require_lowercase_characters: true
+    require_numbers: true
+    require_symbols: false
+    max_password_age: 90
+  policies:
+    - name: "ReadOnlyAccess"
+      arn: "arn:aws:iam::123456789012:policy/ReadOnlyAccess"
+    - name: "PowerUserAccess"
+      arn: "arn:aws:iam::123456789012:policy/PowerUserAccess"
+
+s3:
+  buckets:
+    - name: "compliance-bucket"
+      versioning:
+        enabled: true
+      encryption:
+        enabled: true
+        algorithm: "aws:kms"
+      public_access_block:
+        block_public_acls: true
+        block_public_policy: true
+        ignore_public_acls: true
+        restrict_public_buckets: true
+    - name: "backup-bucket"
+      versioning:
+        enabled: true
+      encryption:
+        enabled: true
+        algorithm: "AES256"
+      public_access_block:
+        block_public_acls: true
+        block_public_policy: true
+        ignore_public_acls: true
+        restrict_public_buckets: true
+
+cloudtrail:
+  enabled: true
+  log_file_validation_enabled: true
+  is_multi_region_trail: true
+  include_global_service_events: true
+
+ec2:
+  security_groups:
+    - name: "app-security-group"
+      ingress_rules:
+        - port: 443
+          protocol: "tcp"
+          cidr: "0.0.0.0/0"
+        - port: 22
+          protocol: "tcp"
+          cidr: "10.0.0.0/16"
+    - name: "database-security-group"
+      ingress_rules:
+        - port: 3306
+          protocol: "tcp"
+          cidr: "10.0.1.0/24"
+
+rds:
+  instances:
+    - identifier: "app-database"
+      storage_encrypted: true
+      publicly_accessible: false
+      engine: "mysql"
+      version: "8.0"
+    - identifier: "analytics-db"
+      storage_encrypted: true
+      publicly_accessible: false
+      engine: "postgres"
+      version: "14.0"
+
+elb:
+  load_balancers:
+    - name: "application-lb"
+      listeners:
+        - protocol: "HTTPS"
+          port: 443
+          ssl_certificate: "arn:aws:acm:us-east-1:123456789012:certificate/xyz789"
+

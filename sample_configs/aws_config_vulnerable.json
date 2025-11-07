@@ -1,0 +1,129 @@
+{
+  "iam": {
+    "password_policy": {
+      "minimum_password_length": 8,
+      "require_uppercase_characters": false,
+      "require_lowercase_characters": false,
+      "require_numbers": false,
+      "require_symbols": false,
+      "max_password_age": 365
+    },
+    "policies": []
+  },
+  "s3": {
+    "buckets": [
+      {
+        "name": "public-data-bucket",
+        "versioning": {
+          "enabled": false
+        },
+        "encryption": {
+          "enabled": false
+        },
+        "public_access_block": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        }
+      },
+      {
+        "name": "sensitive-data-bucket",
+        "versioning": {
+          "enabled": false
+        },
+        "encryption": {
+          "enabled": false
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        }
+      }
+    ]
+  },
+  "cloudtrail": {
+    "enabled": false,
+    "log_file_validation_enabled": false,
+    "is_multi_region_trail": false,
+    "include_global_service_events": false
+  },
+  "ec2": {
+    "security_groups": [
+      {
+        "name": "open-web-sg",
+        "ingress_rules": [
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          },
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          },
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          },
+          {
+            "port": 3389,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          }
+        ]
+      },
+      {
+        "name": "database-sg",
+        "ingress_rules": [
+          {
+            "port": 3306,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          },
+          {
+            "port": 5432,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "rds": {
+    "instances": [
+      {
+        "identifier": "public-database",
+        "storage_encrypted": false,
+        "publicly_accessible": true,
+        "engine": "mysql",
+        "version": "5.7"
+      },
+      {
+        "identifier": "unencrypted-db",
+        "storage_encrypted": false,
+        "publicly_accessible": false,
+        "engine": "postgres",
+        "version": "12.0"
+      }
+    ]
+  },
+  "elb": {
+    "load_balancers": [
+      {
+        "name": "http-only-lb",
+        "listeners": [
+          {
+            "protocol": "HTTP",
+            "port": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+

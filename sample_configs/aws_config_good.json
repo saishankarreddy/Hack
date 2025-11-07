@@ -1,0 +1,126 @@
+{
+  "iam": {
+    "password_policy": {
+      "minimum_password_length": 14,
+      "require_uppercase_characters": true,
+      "require_lowercase_characters": true,
+      "require_numbers": true,
+      "require_symbols": true,
+      "max_password_age": 90
+    },
+    "policies": [
+      {
+        "name": "ReadOnlyAccess",
+        "arn": "arn:aws:iam::123456789012:policy/ReadOnlyAccess"
+      },
+      {
+        "name": "AdminAccess",
+        "arn": "arn:aws:iam::123456789012:policy/AdminAccess"
+      }
+    ]
+  },
+  "s3": {
+    "buckets": [
+      {
+        "name": "secure-bucket-1",
+        "versioning": {
+          "enabled": true
+        },
+        "encryption": {
+          "enabled": true,
+          "algorithm": "AES256"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        }
+      },
+      {
+        "name": "secure-bucket-2",
+        "versioning": {
+          "enabled": true
+        },
+        "encryption": {
+          "enabled": true,
+          "algorithm": "aws:kms"
+        },
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        }
+      }
+    ]
+  },
+  "cloudtrail": {
+    "enabled": true,
+    "log_file_validation_enabled": true,
+    "is_multi_region_trail": true,
+    "include_global_service_events": true
+  },
+  "ec2": {
+    "security_groups": [
+      {
+        "name": "web-sg",
+        "ingress_rules": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          },
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "cidr": "0.0.0.0/0"
+          }
+        ]
+      },
+      {
+        "name": "db-sg",
+        "ingress_rules": [
+          {
+            "port": 3306,
+            "protocol": "tcp",
+            "cidr": "10.0.0.0/16"
+          }
+        ]
+      }
+    ]
+  },
+  "rds": {
+    "instances": [
+      {
+        "identifier": "production-db",
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "engine": "mysql",
+        "version": "8.0"
+      },
+      {
+        "identifier": "staging-db",
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "engine": "postgres",
+        "version": "13.0"
+      }
+    ]
+  },
+  "elb": {
+    "load_balancers": [
+      {
+        "name": "app-lb",
+        "listeners": [
+          {
+            "protocol": "HTTPS",
+            "port": 443,
+            "ssl_certificate": "arn:aws:acm:us-east-1:123456789012:certificate/abc123"
+          }
+        ]
+      }
+    ]
+  }
+}
+

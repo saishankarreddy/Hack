@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Configuration Audit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Cloud Security Configuration Audit</h1>
+            <p class="subtitle">AI-Powered Security Analysis & Compliance Checking</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="card upload-section">
+                <h2>Upload Configuration File</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="file">Select Configuration File (JSON or YAML):</label>
+                        <input type="file" id="file" name="file" accept=".json,.yaml,.yml" required>
+                        <small>Supported formats: JSON, YAML</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="standard">Security Standard:</label>
+                        <select id="standard" name="standard">
+                            <option value="aws_cis">AWS CIS Benchmark</option>
+                            <option value="nist">NIST Cybersecurity Framework</option>
+                            <option value="pci_dss">PCI DSS</option>
+                            <option value="all">All Standards</option>
+                        </select>
+                    </div>
+
+                    {% if ai_available %}
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="use_ai" name="use_ai">
+                            <span>Enable AI-Powered Analysis</span>
+                        </label>
+                    </div>
+
+                    <div id="aiOptions" class="ai-options" style="display: none;">
+                        <div class="form-group">
+                            <label for="ai_provider">AI Provider:</label>
+                            <select id="ai_provider" name="ai_provider">
+                                <option value="openai">OpenAI (GPT)</option>
+                                <option value="anthropic">Anthropic (Claude)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ai_model">AI Model (optional):</label>
+                            <input type="text" id="ai_model" name="ai_model" placeholder="Leave empty for default">
+                            <small>e.g., gpt-4, claude-3-opus-20240229</small>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="info-box">
+                        <p>💡 AI features not available. Install with: <code>pip install openai anthropic</code></p>
+                    </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-text">Run Security Audit</span>
+                        <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="card results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Audit Results</h2>
+                    <button id="downloadBtn" class="btn btn-download" style="display: none;">
+                        📥 Download PDF Report
+                    </button>
+                </div>
+
+                <div id="resultsContent"></div>
+                
+                <!-- Download button also at bottom for better visibility -->
+                <div id="downloadBtnBottom" style="text-align: center; margin-top: 30px; display: none;">
+                    <button id="downloadBtnBottomBtn" class="btn btn-download" style="font-size: 1.1em; padding: 15px 30px;">
+                        📥 Download PDF Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="card error-section" style="display: none;">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Cloud Security Configuration Audit Agent | Powered by AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
